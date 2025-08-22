@@ -213,7 +213,7 @@ static ssize_t pn54x_dev_read(struct file *filp, char __user *buf,
 	if (count > MAX_BUFFER_SIZE)
 		count = MAX_BUFFER_SIZE;
 
-	pr_debug("%s : reading %zu bytes.\n", __func__, count);
+	pr_warning("%s : reading %zu bytes.\n", __func__, count); /* Ozi - was pr_debug */
 
 	mutex_lock(&pn54x_dev->read_mutex);
 
@@ -288,7 +288,7 @@ static ssize_t pn54x_dev_write(struct file *filp, const char __user *buf,
 		return -EFAULT;
 	}
 
-	pr_debug("%s : writing %zu bytes.\n", __func__, count);
+	pr_warning("%s : writing %zu bytes.\n", __func__, count); /* Ozi - was pr_debug */
 	/* Write data */
 	ret = i2c_master_send(pn54x_dev->client, tmp, count);
 	if (ret != count) {
